@@ -1,0 +1,227 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "LAULAU Platform API",
+  "dateExported": "2025-05-23",
+  "version": "1.1",
+  "folders": [
+    {
+      "folderName": "Authentication",
+      "requests": [
+        {
+          "name": "Register User",
+          "method": "POST",
+          "url": "http://localhost:5000/api/auth/register",
+          "body": {
+            "firstName": "Jean",
+            "lastName": "Dupont",
+            "phone": "+221771234567",
+            "email": "jean@example.com",
+            "companyName": "TechCorp Senegal",
+            "country": "Senegal",
+            "password": "SecurePass123!"
+          }
+        },
+        {
+          "name": "Login",
+          "method": "POST",
+          "url": "http://localhost:5000/api/auth/login",
+          "body": {
+            "phone": "+221771234567",
+            "password": "SecurePass123!"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "method": "GET",
+          "url": "http://localhost:5000/api/auth/profile",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "method": "PUT",
+          "url": "http://localhost:5000/api/auth/profile",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          },
+          "body": {
+            "firstName": "Jean",
+            "lastName": "Dupont-Updated",
+            "companyName": "TechCorp Senegal Plus"
+          }
+        }
+      ]
+    },
+    {
+      "folderName": "Business Plan",
+      "requests": [
+        {
+          "name": "Generate Business Plan",
+          "method": "POST",
+          "url": "http://localhost:5000/api/business-plans/generate",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          },
+          "body": {
+            "businessName": "E-Commerce Solutions",
+            "businessType": "Technologie",
+            "description": "Plateforme de vente en ligne pour PME africaines",
+            "targetMarket": "Senegal, Ivory Coast",
+            "mainProducts": "Logiciel SaaS, Consulting",
+            "businessModel": "B2B SaaS",
+            "startupCapital": 50000,
+            "expectedRevenue": 150000,
+            "teamSize": 5,
+            "timeline": "12 mois"
+          }
+        },
+        {
+          "name": "Get Business Plans",
+          "method": "GET",
+          "url": "http://localhost:5000/api/business-plans",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          }
+        }
+      ]
+    },
+    {
+      "folderName": "Invoices",
+      "requests": [
+        {
+          "name": "Generate Invoice",
+          "method": "POST",
+          "url": "http://localhost:5000/api/invoices/generate",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          },
+          "body": {
+            "invoiceNumber": "INV-2025-001",
+            "issuerName": "Jean Dupont",
+            "issuerPhone": "+221771234567",
+            "clientName": "Entreprise ABC",
+            "clientEmail": "abc@example.com",
+            "description": "Prestation de consulting",
+            "amountHT": 500000,
+            "tva": 18,
+            "paymentTerms": "30 jours",
+            "dueDate": "2025-06-23"
+          }
+        }
+      ]
+    },
+    {
+      "folderName": "Quotes",
+      "requests": [
+        {
+          "name": "Generate Quote",
+          "method": "POST",
+          "url": "http://localhost:5000/api/quotes/generate",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          },
+          "body": {
+            "quoteNumber": "DEV-2025-001",
+            "issuerName": "Jean Dupont",
+            "clientName": "Entreprise XYZ",
+            "projectTitle": "Développement Site Web",
+            "description": "Site web e-commerce avec paiement mobile money",
+            "amount": 2000000,
+            "validityPeriod": "30 jours",
+            "deliveryTime": "2 mois",
+            "paymentMethods": ["Virement Bancaire", "Mobile Money"]
+          }
+        }
+      ]
+    },
+    {
+      "folderName": "Contracts",
+      "requests": [
+        {
+          "name": "Generate Contract",
+          "method": "POST",
+          "url": "http://localhost:5000/api/contracts/generate",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          },
+          "body": {
+            "party1Name": "Jean Dupont",
+            "party2Name": "Entreprise ABC",
+            "contractType": "Service",
+            "scope": "Audit de sécurité informatique",
+            "startDate": "2025-06-01",
+            "endDate": "2025-06-30",
+            "compensation": 1000000,
+            "country": "Senegal"
+          }
+        }
+      ]
+    },
+    {
+      "folderName": "Documents Management",
+      "requests": [
+        {
+          "name": "Get All Documents",
+          "method": "GET",
+          "url": "http://localhost:5000/api/documents",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          }
+        },
+        {
+          "name": "Get Document by ID",
+          "method": "GET",
+          "url": "http://localhost:5000/api/documents/{documentId}",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          }
+        },
+        {
+          "name": "Send by Email",
+          "method": "POST",
+          "url": "http://localhost:5000/api/documents/{documentId}/send-email",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          },
+          "body": {
+            "recipientEmail": "recipient@example.com",
+            "recipientName": "John Doe"
+          }
+        },
+        {
+          "name": "Send by WhatsApp",
+          "method": "POST",
+          "url": "http://localhost:5000/api/documents/{documentId}/send-whatsapp",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          },
+          "body": {
+            "recipientPhone": "+221771234567",
+            "recipientName": "John Doe"
+          }
+        },
+        {
+          "name": "Add Signature",
+          "method": "POST",
+          "url": "http://localhost:5000/api/documents/{documentId}/sign",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          },
+          "body": {
+            "name": "Jean Dupont",
+            "signatureData": "data:image/png;base64,..."
+          }
+        },
+        {
+          "name": "Delete Document",
+          "method": "DELETE",
+          "url": "http://localhost:5000/api/documents/{documentId}",
+          "headers": {
+            "Authorization": "Bearer YOUR_TOKEN_HERE"
+          }
+        }
+      ]
+    }
+  ]
+}

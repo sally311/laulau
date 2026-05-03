@@ -1,0 +1,5 @@
+Send by email error: Error: Configuration SMTP incomplete: SMTP_USER, SMTP_PASS. Renseignez SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS et SMTP_FROM dans backend/.env.
+    at EmailService._getTransporter (C:\Users\NIANG\Desktop\Master 2 IeFUN\LAULAU-Platform\backend\services\emailService.js:70:13)
+    at EmailService.sendDocumentByEmail (C:\Users\NIANG\Desktop\Master 2 IeFUN\LAULAU-Platform\backend\services\emailService.js:21:30)
+    at DocumentController.sendByEmail (C:\Users\NIANG\Desktop\Master 2 IeFUN\LAULAU-Platform\backend\controllers\documentController.js:91:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

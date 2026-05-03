@@ -1,0 +1,168 @@
+<!-- frontend/quotes.html - Quotes/Devis Generator Page -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devis - LAULAU</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-file-signature"></i> LAULAU
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html">Tableau de Bord</a>
+                <button class="btn-logout" onclick="handleLogout()">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="card">
+            <h2><i class="fas fa-quote-left"></i> Générateur de Devis</h2>
+
+            <form id="quoteForm" onsubmit="generateQuote(event)">
+                <!-- Quote Information -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-info-circle"></i> Informations du Devis
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quoteNumber">Numéro de Devis *</label>
+                        <input type="text" id="quoteNumber" name="quoteNumber" placeholder="DEV-2026-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quoteDate">Date *</label>
+                        <input type="date" id="quoteDate" name="date" required>
+                    </div>
+                </div>
+
+                <!-- Issuer Information -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-user"></i> Informations de l'Émetteur
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quoteIssuerName">Nom/Entreprise *</label>
+                        <input type="text" id="quoteIssuerName" name="issuerName" placeholder="Votre nom/entreprise" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quoteIssuerEmail">Email</label>
+                        <input type="email" id="quoteIssuerEmail" name="issuerEmail" placeholder="email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteIssuerPhone">Téléphone</label>
+                    <input type="tel" id="quoteIssuerPhone" name="issuerPhone" placeholder="+221 XX XXX XX XX">
+                </div>
+
+                <!-- Client Information -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-users"></i> Informations du Client
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quoteClientName">Nom du Client *</label>
+                        <input type="text" id="quoteClientName" name="clientName" placeholder="Nom du client" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quoteClientEmail">Email du Client</label>
+                        <input type="email" id="quoteClientEmail" name="clientEmail" placeholder="client@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteClientPhone">Téléphone du Client</label>
+                    <input type="tel" id="quoteClientPhone" name="clientPhone" placeholder="+221 XX XXX XX XX">
+                </div>
+
+                <!-- Project Details -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-project-diagram"></i> Détails du Projet
+                </h3>
+
+                <div class="form-group">
+                    <label for="projectDescription">Description du Projet/Prestation *</label>
+                    <textarea id="projectDescription" name="projectDescription" placeholder="Détaillez votre proposition commerciale" required></textarea>
+                </div>
+
+                <!-- Financial Information -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-coins"></i> Informations Financières
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quoteAmount">Montant HT (XOF) *</label>
+                        <input type="number" id="quoteAmount" name="amount" step="0.01" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryTime">Délai de Réalisation</label>
+                        <input type="text" id="deliveryTime" name="deliveryTime" placeholder="ex: 2 semaines">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quotValidity">Validité du Devis (jours)</label>
+                        <input type="number" id="quotValidity" name="validity" value="30" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quotePaymentTerms">Conditions de Paiement</label>
+                    <textarea id="quotePaymentTerms" name="paymentTerms" placeholder="ex: Mobile Money, Virement, Paiement échelonné..."></textarea>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display: flex; gap: 10px; margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-wand-magic-sparkles"></i> Générer le Devis
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i> Réinitialiser
+                    </button>
+                </div>
+            </form>
+
+            <!-- Generated Quote -->
+            <div id="generatedQuote" style="display: none; margin-top: 40px;">
+                <h3 style="margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-file"></i> Devis Généré
+                </h3>
+
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                    <pre id="quoteContent" style="font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word;"></pre>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-success" onclick="downloadQuote()">
+                        <i class="fas fa-download"></i> Télécharger PDF
+                    </button>
+                    <button class="btn btn-primary" onclick="sendQuoteEmail()">
+                        <i class="fas fa-envelope"></i> Envoyer par Email
+                    </button>
+                    <button class="btn btn-primary" onclick="sendQuoteWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> Envoyer par WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/payment-flow.js"></script>
+    <script src="assets/js/quotes-enhanced.js"></script>
+</body>
+</html>

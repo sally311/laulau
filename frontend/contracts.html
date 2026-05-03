@@ -1,0 +1,179 @@
+<!-- frontend/contracts.html - Contracts Generator Page -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrats - LAULAU</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-file-signature"></i> LAULAU
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html">Tableau de Bord</a>
+                <button class="btn-logout" onclick="handleLogout()">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="card">
+            <h2><i class="fas fa-file-contract"></i> Générateur de Contrat</h2>
+
+            <form id="contractForm" onsubmit="generateContract(event)">
+                <!-- Contract Information -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-info-circle"></i> Type de Contrat
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contractType">Type de Contrat *</label>
+                        <select id="contractType" name="contractType" required>
+                            <option value="">-- Sélectionner --</option>
+                            <option value="Service">Contrat de Service</option>
+                            <option value="Location">Contrat de Location</option>
+                            <option value="Bail">Contrat de Bail</option>
+                            <option value="Prestation">Contrat de Prestation</option>
+                            <option value="Partenariat">Contrat de Partenariat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contractCountry">Pays Applicable *</label>
+                        <select id="contractCountry" name="country" required>
+                            <option value="">-- Sélectionner --</option>
+                            <option value="Senegal">Sénégal</option>
+                            <option value="Ivory Coast">Côte d'Ivoire</option>
+                            <option value="Other">Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Parties Information -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-users"></i> Parties au Contrat
+                </h3>
+
+                <div class="form-group">
+                    <label style="color: #667eea; font-weight: bold;">Première Partie (Vous)</label>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="party1Name">Nom/Entreprise *</label>
+                        <input type="text" id="party1Name" name="party1Name" placeholder="Votre nom/entreprise" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="party1Phone">Téléphone</label>
+                        <input type="tel" id="party1Phone" name="party1Phone" placeholder="+221 XX XXX XX XX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="party1Address">Adresse</label>
+                    <textarea id="party1Address" name="party1Address" placeholder="Adresse complète" style="min-height: 80px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label style="color: #667eea; font-weight: bold;">Deuxième Partie (Client/Partenaire)</label>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="party2Name">Nom/Entreprise *</label>
+                        <input type="text" id="party2Name" name="party2Name" placeholder="Nom du client/partenaire" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="party2Phone">Téléphone</label>
+                        <input type="tel" id="party2Phone" name="party2Phone" placeholder="+221 XX XXX XX XX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="party2Address">Adresse</label>
+                    <textarea id="party2Address" name="party2Address" placeholder="Adresse complète" style="min-height: 80px;"></textarea>
+                </div>
+
+                <!-- Contract Details -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-file-alt"></i> Détails du Contrat
+                </h3>
+
+                <div class="form-group">
+                    <label for="contractSubject">Objet du Contrat *</label>
+                    <input type="text" id="contractSubject" name="subject" placeholder="ex: Prestation de développement web" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contractDescription">Description des Obligations</label>
+                    <textarea id="contractDescription" name="description" placeholder="Détaillez les conditions et obligations" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contractDuration">Durée du Contrat (mois) *</label>
+                        <input type="number" id="contractDuration" name="duration" placeholder="ex: 12" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contractAmount">Montant (XOF)</label>
+                        <input type="number" id="contractAmount" name="amount" step="0.01" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contractConditions">Conditions Particulières</label>
+                    <textarea id="contractConditions" name="specialConditions" placeholder="ex: Clause de confidentialité, conditions de résiliation..."></textarea>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display: flex; gap: 10px; margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-wand-magic-sparkles"></i> Générer le Contrat
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i> Réinitialiser
+                    </button>
+                </div>
+            </form>
+
+            <!-- Generated Contract -->
+            <div id="generatedContract" style="display: none; margin-top: 40px;">
+                <h3 style="margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-file"></i> Contrat Généré
+                </h3>
+
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                    <pre id="contractContent" style="font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word;"></pre>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-success" onclick="downloadContract()">
+                        <i class="fas fa-download"></i> Télécharger PDF
+                    </button>
+                    <button class="btn btn-primary" onclick="sendContractEmail()">
+                        <i class="fas fa-envelope"></i> Envoyer par Email
+                    </button>
+                    <button class="btn btn-primary" onclick="sendContractWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> Envoyer par WhatsApp
+                    </button>
+                    <button class="btn btn-primary" onclick="addSignatureToContract()">
+                        <i class="fas fa-pen"></i> Signer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/payment-flow.js"></script>
+    <script src="assets/js/contracts-enhanced.js"></script>
+</body>
+</html>

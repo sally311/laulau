@@ -1,0 +1,228 @@
+<!-- frontend/businessplan.html - Business Plan Generator Page -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Plan - LAULAU</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-file-signature"></i> LAULAU
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html">Tableau de Bord</a>
+                <button class="btn-logout" onclick="handleLogout()">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="card">
+            <h2><i class="fas fa-chart-line"></i> Générateur de Business Plan</h2>
+
+            <form id="businessPlanForm" onsubmit="generateBusinessPlan(event)">
+                <!-- General Information -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-info-circle"></i> Informations Générales
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectName">Nom du Projet *</label>
+                        <input type="text" id="projectName" name="projectName" placeholder="ex: Tech Innovation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sector">Secteur d'Activité *</label>
+                        <input type="text" id="sector" name="sector" placeholder="ex: Technologie, E-commerce" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="country">Pays *</label>
+                        <select id="country" name="country" required>
+                            <option value="">-- Sélectionner --</option>
+                            <option value="Senegal">Sénégal</option>
+                            <option value="Ivory Coast">Côte d'Ivoire</option>
+                            <option value="Other">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">Ville</label>
+                        <input type="text" id="city" name="city" placeholder="ex: Dakar, Abidjan">
+                    </div>
+                </div>
+
+                <!-- Entrepreneur Information -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-user"></i> Porteur de Projet
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="entrepreneurName">Nom Complet *</label>
+                        <input type="text" id="entrepreneurName" name="entrepreneurName" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entrepreneurPhone">Téléphone</label>
+                        <input type="tel" id="entrepreneurPhone" name="entrepreneurPhone" placeholder="+221 XX XXX XX XX">
+                    </div>
+                </div>
+
+                <!-- Project Description -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-pencil"></i> Description du Projet
+                </h3>
+
+                <div class="form-group">
+                    <label for="summary">Résumé Exécutif *</label>
+                    <textarea id="summary" name="summary" placeholder="Résumé concis de votre projet" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="objectives">Objectifs *</label>
+                    <textarea id="objectives" name="objectives" placeholder="Objectifs principaux" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="problematics">Problématique</label>
+                    <textarea id="problematics" name="problematics" placeholder="Problèmes identifiés"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="solution">Solution Proposée</label>
+                    <textarea id="solution" name="solution" placeholder="Comment vous résolvez le problème"></textarea>
+                </div>
+
+                <!-- Market Analysis -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-chart-bar"></i> Analyse du Marché
+                </h3>
+
+                <div class="form-group">
+                    <label for="targetMarket">Marché Cible</label>
+                    <textarea id="targetMarket" name="targetMarket" placeholder="Type de clients, zone géographique"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="competition">Concurrence</label>
+                    <textarea id="competition" name="competition" placeholder="Analyse concurrentielle"></textarea>
+                </div>
+
+                <!-- Strategy -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-chess"></i> Stratégie Commerciale
+                </h3>
+
+                <div class="form-group">
+                    <label for="marketingStrategy">Stratégie Marketing</label>
+                    <textarea id="marketingStrategy" name="marketingStrategy" placeholder="Comment allez-vous promouvoir?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="distribution">Distribution</label>
+                    <textarea id="distribution" name="distribution" placeholder="Canaux de distribution"></textarea>
+                </div>
+
+                <!-- Financial Projections -->
+                <h3 style="margin-top: 30px; margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-chart-line"></i> Prévisions Financières
+                </h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="budget">Budget Estimé (XOF) *</label>
+                        <input type="number" id="budget" name="budget" step="0.01" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fixedCosts">Coûts Fixes Mensuels (XOF)</label>
+                        <input type="number" id="fixedCosts" name="fixedCosts" step="0.01" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="variableCosts">Coûts Variables (XOF)</label>
+                        <input type="number" id="variableCosts" name="variableCosts" step="0.01" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="revenue">Prévisions Chiffre d'Affaires Année 1 (XOF)</label>
+                        <input type="number" id="revenue" name="revenue" step="0.01" placeholder="0">
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display: flex; gap: 10px; margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-wand-magic-sparkles"></i> Générer le Business Plan
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i> Réinitialiser
+                    </button>
+                </div>
+            </form>
+
+            <!-- Generated Business Plan -->
+            <div id="generatedBP" style="display: none; margin-top: 40px;">
+                <h3 style="margin-bottom: 20px; color: #667eea;">
+                    <i class="fas fa-file"></i> Business Plan Généré
+                </h3>
+
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                    <pre id="bpContent" style="font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word;"></pre>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-success" onclick="downloadBP()">
+                        <i class="fas fa-download"></i> Télécharger PDF
+                    </button>
+                    <button class="btn btn-primary" onclick="sendBPEmail()">
+                        <i class="fas fa-envelope"></i> Envoyer par Email
+                    </button>
+                    <button class="btn btn-primary" onclick="sendBPWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> Envoyer par WhatsApp
+                    </button>
+                    <button class="btn btn-primary" onclick="signBP()">
+                        <i class="fas fa-pen"></i> Signer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signature Modal -->
+    <div id="signatureModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('signatureModal')">&times;</span>
+            <h2>Ajouter une Signature</h2>
+
+            <div class="form-group">
+                <label for="signerName">Votre Nom</label>
+                <input type="text" id="signerName" placeholder="Nom complet">
+            </div>
+
+            <div class="form-group">
+                <label>Dessinez votre signature</label>
+                <canvas id="signatureCanvas" width="400" height="200" style="border: 1px solid #ddd; border-radius: 8px; cursor: crosshair; background: white;"></canvas>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-secondary" onclick="clearSignature()">Effacer</button>
+                <button class="btn btn-primary" onclick="saveSignature()">Enregistrer Signature</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/payment-flow.js"></script>
+    <script src="assets/js/businessplan-enhanced.js"></script>
+</body>
+</html>

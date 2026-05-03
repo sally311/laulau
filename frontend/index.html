@@ -1,0 +1,208 @@
+
+<!-- frontend/index.html - Login & Registration Page -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAULAU - Plateforme de Gestion de Documents</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .auth-container {
+            display: flex;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .auth-left h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-left p {
+            font-size: 18px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .auth-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        .auth-form {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+        }
+
+        .form-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .form-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: #f0f0f0;
+            color: #333;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .form-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .form-content {
+            display: none;
+        }
+
+        .form-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+
+            .auth-left {
+                padding: 20px;
+            }
+
+            .auth-left h1 {
+                font-size: 32px;
+            }
+
+            .auth-right {
+                background: #f5f7fa;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div>
+                <h1>🌟 LAULAU</h1>
+                <p>Plateforme de Gestion</p>
+                <p>de Documents Business</p>
+                <p style="margin-top: 20px; font-size: 16px; opacity: 0.8;">
+                    Générez facilement vos factures, devis, contrats et plans d'affaires
+                </p>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-form">
+                <!-- Form Tabs -->
+                <div class="form-tabs">
+                    <button class="form-tab active" onclick="switchAuthTab('login')">
+                        Connexion
+                    </button>
+                    <button class="form-tab" onclick="switchAuthTab('register')">
+                        Inscription
+                    </button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div id="login" class="form-content active">
+                    <h2>Connexion</h2>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginPhone">Numéro de Téléphone</label>
+                            <input type="tel" id="loginPhone" name="phone" placeholder="+221 XX XXX XX XX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Mot de passe</label>
+                            <input type="password" id="loginPassword" name="password" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Se Connecter
+                        </button>
+                    </form>
+                </div>
+
+                <!-- REGISTRATION FORM -->
+                <div id="register" class="form-content">
+                    <h2>Créer un Compte</h2>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="registerFirstName">Prénom</label>
+                                <input type="text" id="registerFirstName" name="firstName" placeholder="Prénom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerLastName">Nom</label>
+                                <input type="text" id="registerLastName" name="lastName" placeholder="Nom" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPhone">Numéro de Téléphone</label>
+                            <input type="tel" id="registerPhone" name="phone" placeholder="+221 XX XXX XX XX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail">Email (optionnel)</label>
+                            <input type="email" id="registerEmail" name="email" placeholder="email@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerCompany">Nom de l'Entreprise (optionnel)</label>
+                            <input type="text" id="registerCompany" name="companyName" placeholder="Mon Entreprise">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerCountry">Pays</label>
+                            <select id="registerCountry" name="country" required>
+                                <option value="">-- Sélectionner --</option>
+                                <option value="Senegal">Sénégal</option>
+                                <option value="Ivory Coast">Côte d'Ivoire</option>
+                                <option value="Other">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword">Mot de passe</label>
+                            <input type="password" id="registerPassword" name="password" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            S'Inscrire
+                        </button>
+                    </form>
+                </div>
+
+                <div id="authMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>
